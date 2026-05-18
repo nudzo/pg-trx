@@ -29,11 +29,12 @@ Multi-stage Dockerfile building PostgreSQL with pgvector (vector similarity) and
 
 ## Version Updates
 
-When updating versions, change ARGs in Dockerfile (lines 2–4). The workflow extracts these automatically:
+When updating versions, change ARGs in Dockerfile (lines 2–5). The workflow extracts these automatically:
 ```dockerfile
 ARG PG_VERSION=17.10
 ARG PGVECTOR_VERSION=0.8.2
 ARG TIMESCALEDB_VERSION=2.27.0
+ARG SYSTEM_STATS_VERSION=4.1
 ```
 
 When changing the PostgreSQL **major** version, also update all hardcoded paths in COPY statements and `postgresql-server-dev-*` package names (e.g., `/usr/lib/postgresql/17/lib/`, `postgresql-server-dev-17`).

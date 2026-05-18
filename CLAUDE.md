@@ -58,7 +58,7 @@ There is also a fixed `PG_VERSION: 17.10` in the workflow `env:` block as a fall
 
 ## CI / tagging
 
-`.github/workflows/build-image.yml` runs on changes to `Dockerfile`, `init-extensions.sql`, or itself. Three jobs:
+`.github/workflows/build-image.yml` runs on changes to `Dockerfile`, `init-extensions.sql`, or itself. Four jobs:
 
 1. `prepare` — extracts versions from the Dockerfile, computes `full-${PG}-pgv${PGV}-tsdb${TS}-sysstat${SS}` as the canonical generation tag
 2. `build` — matrix over `linux/amd64` (ubuntu-latest) and `linux/arm64` (ubuntu-24.04-arm). Each arch builds natively (no QEMU) and pushes by digest only
