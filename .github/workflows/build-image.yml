@@ -39,7 +39,7 @@ env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
   # Fixed PostgreSQL version - if you change this, also update the Dockerfile
-  PG_VERSION: 17.10
+  PG_VERSION: '17.10'
 
 jobs:
   # Prepare version parameters used by all subsequent jobs
