@@ -1,8 +1,8 @@
 # Define versions
-ARG PG_VERSION=17.9
+ARG PG_VERSION=17.10
 ARG PGVECTOR_VERSION=0.8.2
-ARG TIMESCALEDB_VERSION=2.26.3
-ARG SYSTEM_STATS_VERSION=3.2
+ARG TIMESCALEDB_VERSION=2.27.0
+ARG SYSTEM_STATS_VERSION=4.1
 
 # Custom PostgreSQL image with pgvector, TimescaleDB and system_stats extensions
 # This Dockerfile implements a multi-stage build to minimize the final image size
