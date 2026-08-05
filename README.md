@@ -2,8 +2,8 @@
 
 This repository contains a production-ready, multi-stage Dockerfile for building a custom PostgreSQL 17.10 image with additional extensions pre-installed:
 
-- pgvector (v0.8.2) - for vector similarity search capabilities
-- TimescaleDB (v2.27.0) - for time-series data management
+- pgvector (v0.8.6) - for vector similarity search capabilities
+- TimescaleDB (v2.29.1) - for time-series data management
 - system_stats (v4.1) - for system-level monitoring statistics
 
 ## Features
@@ -31,8 +31,8 @@ With custom versions:
 ```bash
 docker build \
   --build-arg PG_VERSION=17.10 \
-  --build-arg PGVECTOR_VERSION=0.8.2 \
-  --build-arg TIMESCALEDB_VERSION=2.27.0 \
+  --build-arg PGVECTOR_VERSION=0.8.6 \
+  --build-arg TIMESCALEDB_VERSION=2.29.1 \
   --build-arg SYSTEM_STATS_VERSION=4.1 \
   -t custom-postgres .
 ```
@@ -94,13 +94,13 @@ The workflow creates several tags following semantic versioning principles:
 **Multi-architecture tags (recommended):**
 - `17` - Major version tag
 - `17.10` - Full PostgreSQL version tag  
-- `full-17.10-pgv0.8.2-tsdb2.27.0-sysstat4.1` - Full semantic version including all component versions
+- `full-17.10-pgv0.8.6-tsdb2.29.1-sysstat4.1` - Full semantic version including all component versions
 - `latest` - Latest stable version
 
 **Architecture-specific tags:**
 - `17-amd64`, `17-arm64` - Major version for specific architecture
 - `17.10-amd64`, `17.10-arm64` - Full version for specific architecture
-- `full-17.10-pgv0.8.2-tsdb2.27.0-sysstat4.1-amd64`, `full-17.10-pgv0.8.2-tsdb2.27.0-sysstat4.1-arm64` - Full version for specific architecture
+- `full-17.10-pgv0.8.6-tsdb2.29.1-sysstat4.1-amd64`, `full-17.10-pgv0.8.6-tsdb2.29.1-sysstat4.1-arm64` - Full version for specific architecture
 - `latest-amd64`, `latest-arm64` - Latest version for specific architecture
 
 **Usage Examples:**

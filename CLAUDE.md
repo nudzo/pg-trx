@@ -17,8 +17,8 @@ docker build -t custom-postgres .
 # Override versions
 docker build \
   --build-arg PG_VERSION=17.10 \
-  --build-arg PGVECTOR_VERSION=0.8.2 \
-  --build-arg TIMESCALEDB_VERSION=2.27.0 \
+  --build-arg PGVECTOR_VERSION=0.8.6 \
+  --build-arg TIMESCALEDB_VERSION=2.29.1 \
   --build-arg SYSTEM_STATS_VERSION=4.1 \
   -t custom-postgres .
 

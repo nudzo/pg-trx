@@ -32,8 +32,8 @@ Multi-stage Dockerfile building PostgreSQL with pgvector (vector similarity) and
 When updating versions, change ARGs in Dockerfile (lines 2–5). The workflow extracts these automatically:
 ```dockerfile
 ARG PG_VERSION=17.10
-ARG PGVECTOR_VERSION=0.8.2
-ARG TIMESCALEDB_VERSION=2.27.0
+ARG PGVECTOR_VERSION=0.8.6
+ARG TIMESCALEDB_VERSION=2.29.1
 ARG SYSTEM_STATS_VERSION=4.1
 ```
 
@@ -65,7 +65,7 @@ docker exec <container> psql -U postgres -c "SELECT extname FROM pg_extension;"
 Tag each architecture separately **and** create a multi-arch manifest:
 - `17` — major version (also used as `latest`)
 - `17.10` — full PostgreSQL version
-- `full-17.10-pgv0.8.2-tsdb2.27.0-sysstat4.1` — complete version string with all components
+- `full-17.10-pgv0.8.6-tsdb2.29.1-sysstat4.1` — complete version string with all components
 - Architecture suffixes: `-amd64`, `-arm64` for platform-specific pulls
 
 ## Documentation Standards

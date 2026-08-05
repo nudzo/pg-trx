@@ -1,7 +1,7 @@
 # Define versions
 ARG PG_VERSION=17.10
-ARG PGVECTOR_VERSION=0.8.2
-ARG TIMESCALEDB_VERSION=2.27.0
+ARG PGVECTOR_VERSION=0.8.6
+ARG TIMESCALEDB_VERSION=2.29.1
 ARG SYSTEM_STATS_VERSION=4.1
 
 # Custom PostgreSQL image with pgvector, TimescaleDB and system_stats extensions
