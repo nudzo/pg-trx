@@ -25,6 +25,7 @@ Multi-stage Dockerfile building PostgreSQL with pgvector (vector similarity) and
 **Key files:**
 - `Dockerfile` — versions defined as ARGs at top (PG_VERSION, PGVECTOR_VERSION, TIMESCALEDB_VERSION)
 - `init-extensions.sql` — runs on first container start via `/docker-entrypoint-initdb.d/`
+- `docker-upgrade-entrypoint.sh` — wrapper entrypoint that upgrades installed extensions on pre-existing data volumes before serving
 - `.github/workflows/build-image.yml` — CI that extracts versions from Dockerfile ARGs
 
 ## Version Updates
@@ -56,7 +57,7 @@ docker exec <container> psql -U postgres -c "SELECT extname FROM pg_extension;"
 
 - Image must be a drop-in replacement for the official `postgres` image (and vice versa)
 - Image must include the extensions initialization script (`init-extensions.sql`)
-- Dockerfile must be self-contained — buildable standalone, outside of GitHub Actions (no external scripts beyond Dockerfile + init-extensions.sql)
+- Dockerfile must be self-contained — buildable standalone, outside of GitHub Actions (no external scripts beyond Dockerfile, init-extensions.sql and docker-upgrade-entrypoint.sh)
 - TimescaleDB requires `shared_preload_libraries` config (appended to `postgresql.conf.sample`)
 - Image must be buildable for both `linux/amd64` and `linux/arm64`
 

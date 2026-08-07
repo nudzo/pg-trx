@@ -6,12 +6,14 @@ on:
     paths:
       - 'Dockerfile'
       - 'init-extensions.sql'
+      - 'docker-upgrade-entrypoint.sh'
       - '.github/workflows/build-image.yml'
   pull_request:
     branches: [ main, master ]
     paths:
       - 'Dockerfile'
       - 'init-extensions.sql'
+      - 'docker-upgrade-entrypoint.sh'
   workflow_dispatch:
     inputs:
       pg_version:

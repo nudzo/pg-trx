@@ -118,5 +118,15 @@ RUN echo "shared_preload_libraries = 'timescaledb'" >> /usr/share/postgresql/pos
 RUN mkdir -p /docker-entrypoint-initdb.d
 COPY init-extensions.sql /docker-entrypoint-initdb.d/
 
+# Wrapper entrypoint: on a pre-existing data directory, upgrade installed
+# extensions to the shipped versions before the real server starts.
+# Required because TimescaleDB's loader hard-fails sessions when extversion
+# lags the shipped library (see docker-upgrade-entrypoint.sh).
+COPY --chmod=0755 docker-upgrade-entrypoint.sh /usr/local/bin/
+
 # Verify image
 RUN pg_config --version && ls -la /usr/lib/postgresql/17/lib/ | grep -E 'vector|timescale|system_stats'
+
+ENTRYPOINT ["docker-upgrade-entrypoint.sh"]
+# Setting ENTRYPOINT resets the CMD inherited from the postgres base image; restore it.
+CMD ["postgres"]

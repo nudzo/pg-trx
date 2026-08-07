@@ -146,6 +146,24 @@ system_stats is a PostgreSQL extension that provides functions to access system-
 - Process information and load averages
 - OS-level information
 
+## Automatic Extension Upgrades
+
+When the image is upgraded over an existing data directory, the extension libraries shipped in the image move forward but `pg_extension.extversion` in the volume does not. For TimescaleDB this is fatal rather than cosmetic: the preloaded loader resolves `$libdir/timescaledb-<extversion>`, and the new image no longer ships that file, so every session fails with `could not access file "$libdir/timescaledb-<old-version>"`.
+
+To prevent that, the image installs `docker-upgrade-entrypoint.sh` as its entrypoint. On a **pre-existing** data directory it:
+
+1. starts a temporary, socket-only PostgreSQL server (before any client can connect),
+2. runs `ALTER EXTENSION ... UPDATE` in every database for each installed extension whose version lags the version shipped in the image,
+3. stops the temporary server and hands off to the stock `docker-entrypoint.sh`.
+
+On a fresh data directory nothing changes: initialization (including `init-extensions.sql`) runs exactly as in the official image. Failures are non-fatal — a warning is logged and startup continues.
+
+Disable the behaviour with:
+
+```bash
+docker run -e PG_TRX_UPDATE_EXTENSIONS=off ghcr.io/nudzo/pg-trx:17
+```
+
 ## Compatibility
 
 This image is designed to be a drop-in replacement for the official PostgreSQL image. All environment variables, volumes, and configuration options from the original PostgreSQL image work with this custom image.
