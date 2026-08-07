@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Multi-stage Dockerfile that builds PostgreSQL with three extensions baked in: `pgvector`, `timescaledb`, and `system_stats`. The image is published to `ghcr.io/nudzo/pg-trx` for both `linux/amd64` and `linux/arm64`, and is intended as a drop-in replacement for the official `postgres` image.
 
-The repo is just four meaningful files: `Dockerfile`, `init-extensions.sql`, `.github/workflows/build-image.yml`, and `README.md`. There is no application code, no test suite, and no package manager.
+The repo is just five meaningful files: `Dockerfile`, `init-extensions.sql`, `docker-upgrade-entrypoint.sh`, `.github/workflows/build-image.yml`, and `README.md`. There is no application code, no test suite, and no package manager.
 
 ## Build & test
 
@@ -44,6 +44,7 @@ Four-stage Dockerfile, one stage per extension plus a final assembly stage:
 The final stage also:
 - Appends `shared_preload_libraries = 'timescaledb'` to `/usr/share/postgresql/postgresql.conf.sample` — **required** for TimescaleDB to function. This modifies the *sample* config so it's applied at `initdb` time for fresh data directories.
 - Copies `init-extensions.sql` into `/docker-entrypoint-initdb.d/`, which the upstream postgres entrypoint runs automatically on first start (only on a fresh data directory — existing volumes won't re-run it).
+- Installs `docker-upgrade-entrypoint.sh` as the image `ENTRYPOINT` (restoring `CMD ["postgres"]`, which setting `ENTRYPOINT` resets). On a *pre-existing* data directory it sources the upstream entrypoint's helpers, starts the socket-only temp server, runs `ALTER EXTENSION ... UPDATE` for every installed extension lagging its shipped `default_version` in every database, then execs the stock `docker-entrypoint.sh`. Needed because TimescaleDB's preloaded loader resolves `$libdir/timescaledb-<extversion>`, so a stale `extversion` on an upgraded image hard-fails every session. Fail-soft throughout; opt out with `PG_TRX_UPDATE_EXTENSIONS=off`.
 
 ## Version updates
 
@@ -58,7 +59,7 @@ There is also a fixed `PG_VERSION: 17.10` in the workflow `env:` block as a fall
 
 ## CI / tagging
 
-`.github/workflows/build-image.yml` runs on changes to `Dockerfile`, `init-extensions.sql`, or itself. Four jobs:
+`.github/workflows/build-image.yml` runs on changes to `Dockerfile`, `init-extensions.sql`, `docker-upgrade-entrypoint.sh`, or itself. Four jobs:
 
 1. `prepare` — extracts versions from the Dockerfile, computes `full-${PG}-pgv${PGV}-tsdb${TS}-sysstat${SS}` as the canonical generation tag
 2. `build` — matrix over `linux/amd64` (ubuntu-latest) and `linux/arm64` (ubuntu-24.04-arm). Each arch builds natively (no QEMU) and pushes by digest only
@@ -69,6 +70,6 @@ Default-branch tags pushed: `<major>` (e.g. `17`), `<full-version>` (e.g. `17.10
 
 ## Constraints to preserve
 
-- The image must remain a drop-in replacement for `postgres:${PG_VERSION}` — do not override upstream labels, env vars, entrypoint, or volume layout. Only add labels under custom or `org.opencontainers.image.*` keys.
-- The Dockerfile must build standalone (outside GitHub Actions) with no external scripts beyond what's in this repo.
+- The image must remain a drop-in replacement for `postgres:${PG_VERSION}` — do not override upstream labels, env vars, or volume layout. Only add labels under custom or `org.opencontainers.image.*` keys. The `ENTRYPOINT` is the one deliberate exception: `docker-upgrade-entrypoint.sh` only prepends the extension upgrade and then `exec`s the stock `docker-entrypoint.sh`, so all upstream entrypoint behaviour (initdb, `POSTGRES_*` env, `/docker-entrypoint-initdb.d`, `--help`/`--version` pass-through) is preserved.
+- The Dockerfile must build standalone (outside GitHub Actions) with no external scripts beyond what's in this repo (`init-extensions.sql`, `docker-upgrade-entrypoint.sh`).
 - Both `linux/amd64` and `linux/arm64` must build successfully.

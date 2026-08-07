@@ -17,7 +17,7 @@ This repository is a custom PostgreSQL image with pgvector, TimescaleDB and syst
 
 - Tag resulting image major version and full version.
 - Use just major version for latest tag.
-- Dockerfile should be self-contained and be able to build out of GitHub Actions.
+- Dockerfile should be self-contained and be able to build out of GitHub Actions (no external scripts beyond Dockerfile, init-extensions.sql and docker-upgrade-entrypoint.sh).
 - Image must include extensions initialization script.
 - Image must be functionally replaceable by original PostgreSQL image and vice versa.
 - Do not override original PostgreSQL image labels.
@@ -28,3 +28,4 @@ This repository is a custom PostgreSQL image with pgvector, TimescaleDB and syst
 - **README.md** - main in-depth documentation file.
 - **Dockerfile** - use comments to explain steps that could be overwhelming.
 - **init-extensions.sql** - use comments to explain steps.
+- **docker-upgrade-entrypoint.sh** - use comments to explain steps.
