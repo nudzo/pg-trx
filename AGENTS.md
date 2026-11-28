@@ -1,6 +1,6 @@
-# CLAUDE.md
+# AGENTS.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides guidance to AI coding agents when working with code in this repository.
 
 ## Project
 
@@ -16,9 +16,9 @@ docker build -t custom-postgres .
 
 # Override versions
 docker build \
-  --build-arg PG_VERSION=17.10 \
-  --build-arg PGVECTOR_VERSION=0.8.6 \
-  --build-arg TIMESCALEDB_VERSION=2.29.1 \
+  --build-arg PG_VERSION=17.12 \
+  --build-arg PGVECTOR_VERSION=0.8.7 \
+  --build-arg TIMESCALEDB_VERSION=2.32.1 \
   --build-arg SYSTEM_STATS_VERSION=4.1 \
   -t custom-postgres .
 
@@ -55,7 +55,7 @@ When changing the PostgreSQL **major** version (currently 17), you must also upd
 - `/usr/lib/postgresql/17/lib/` and `/usr/share/postgresql/17/extension/` paths in the COPY statements
 - The verification `ls` at the bottom
 
-There is also a fixed `PG_VERSION: 17.10` in the workflow `env:` block as a fallback when `workflow_dispatch` runs without an input — keep it in sync with the Dockerfile ARG.
+There is also a fixed `PG_VERSION: 17.12` in the workflow `env:` block as a fallback when `workflow_dispatch` runs without an input — keep it in sync with the Dockerfile ARG.
 
 ## CI / tagging
 
@@ -66,7 +66,7 @@ There is also a fixed `PG_VERSION: 17.10` in the workflow `env:` block as a fall
 3. `merge` — combines the per-arch digests into a multi-arch manifest, then creates `-amd64` / `-arm64` single-arch tags alongside it
 4. `cleanup` — keeps the two most recent build *generations* (identified by the `full-*` tag) and deletes older container versions from GHCR. Versions without any `full-*` tag (PR/branch builds) are left alone
 
-Default-branch tags pushed: `<major>` (e.g. `17`), `<full-version>` (e.g. `17.10`), the long `full-...` generation tag, and `latest` — plus `-amd64` / `-arm64` variants of each.
+Default-branch tags pushed: `<major>` (e.g. `17`), `<full-version>` (e.g. `17.12`), the long `full-...` generation tag, and `latest` — plus `-amd64` / `-arm64` variants of each.
 
 ## Constraints to preserve
 

@@ -19,17 +19,17 @@ on:
       pg_version:
         description: 'PostgreSQL version'
         required: true
-        default: '17.10'
+        default: '17.12'
         type: string
       pgvector_version:
         description: 'pgvector version'
         required: true
-        default: '0.8.6'
+        default: '0.8.7'
         type: string
       timescaledb_version:
         description: 'TimescaleDB version'
         required: true
-        default: '2.29.1'
+        default: '2.32.1'
         type: string
       system_stats_version:
         description: 'system_stats version'
@@ -41,7 +41,7 @@ env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
   # Fixed PostgreSQL version - if you change this, also update the Dockerfile
-  PG_VERSION: '17.10'
+  PG_VERSION: '17.12'
 
 jobs:
   # Prepare version parameters used by all subsequent jobs
@@ -264,7 +264,7 @@ jobs:
 
   # Remove container versions older than the two most recent build generations to reclaim GHCR storage.
   # A "build generation" is identified by the unique full-version tag applied to the multi-arch manifest
-  # (e.g. full-17.10-pgv0.8.6-tsdb2.29.1-sysstat4.1). Arch-specific variants of that tag
+  # (e.g. full-17.12-pgv0.8.7-tsdb2.32.1-sysstat4.1). Arch-specific variants of that tag
   # (full-*-amd64 / full-*-arm64) are also cleaned up when the base generation is removed.
   # Versions that carry no full-* tag at all (PR/branch images, untagged layer blobs) are left alone.
   cleanup:
