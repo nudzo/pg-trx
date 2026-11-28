@@ -1,14 +1,14 @@
 # Custom PostgreSQL with Extensions
 
-This repository contains a production-ready, multi-stage Dockerfile for building a custom PostgreSQL 17.10 image with additional extensions pre-installed:
+This repository contains a production-ready, multi-stage Dockerfile for building a custom PostgreSQL 17.12 image with additional extensions pre-installed:
 
-- pgvector (v0.8.6) - for vector similarity search capabilities
-- TimescaleDB (v2.29.1) - for time-series data management
+- pgvector (v0.8.7) - for vector similarity search capabilities
+- TimescaleDB (v2.32.1) - for time-series data management
 - system_stats (v4.1) - for system-level monitoring statistics
 
 ## Features
 
-- Based on the official PostgreSQL 17.10 image
+- Based on the official PostgreSQL 17.12 image
 - Multi-stage build to minimize image size
 - Pre-configured with pgvector, TimescaleDB and system_stats extensions
 - Extensions are automatically enabled on database initialization
@@ -30,9 +30,9 @@ With custom versions:
 
 ```bash
 docker build \
-  --build-arg PG_VERSION=17.10 \
-  --build-arg PGVECTOR_VERSION=0.8.6 \
-  --build-arg TIMESCALEDB_VERSION=2.29.1 \
+  --build-arg PG_VERSION=17.12 \
+  --build-arg PGVECTOR_VERSION=0.8.7 \
+  --build-arg TIMESCALEDB_VERSION=2.32.1 \
   --build-arg SYSTEM_STATS_VERSION=4.1 \
   -t custom-postgres .
 ```
@@ -93,14 +93,14 @@ The workflow creates several tags following semantic versioning principles:
 
 **Multi-architecture tags (recommended):**
 - `17` - Major version tag
-- `17.10` - Full PostgreSQL version tag  
-- `full-17.10-pgv0.8.6-tsdb2.29.1-sysstat4.1` - Full semantic version including all component versions
+- `17.12` - Full PostgreSQL version tag  
+- `full-17.12-pgv0.8.7-tsdb2.32.1-sysstat4.1` - Full semantic version including all component versions
 - `latest` - Latest stable version
 
 **Architecture-specific tags:**
 - `17-amd64`, `17-arm64` - Major version for specific architecture
-- `17.10-amd64`, `17.10-arm64` - Full version for specific architecture
-- `full-17.10-pgv0.8.6-tsdb2.29.1-sysstat4.1-amd64`, `full-17.10-pgv0.8.6-tsdb2.29.1-sysstat4.1-arm64` - Full version for specific architecture
+- `17.12-amd64`, `17.12-arm64` - Full version for specific architecture
+- `full-17.12-pgv0.8.7-tsdb2.32.1-sysstat4.1-amd64`, `full-17.12-pgv0.8.7-tsdb2.32.1-sysstat4.1-arm64` - Full version for specific architecture
 - `latest-amd64`, `latest-arm64` - Latest version for specific architecture
 
 **Usage Examples:**
@@ -163,6 +163,8 @@ Disable the behaviour with:
 ```bash
 docker run -e PG_TRX_UPDATE_EXTENSIONS=off ghcr.io/nudzo/pg-trx:17
 ```
+
+For the full procedure around an image upgrade (backup, verification, PostgreSQL release-note actions, rollback, and the manual fallback), see [UPGRADE.md](UPGRADE.md).
 
 ## Compatibility
 

@@ -1,7 +1,7 @@
 # Define versions
-ARG PG_VERSION=17.10
-ARG PGVECTOR_VERSION=0.8.6
-ARG TIMESCALEDB_VERSION=2.29.1
+ARG PG_VERSION=17.12
+ARG PGVECTOR_VERSION=0.8.7
+ARG TIMESCALEDB_VERSION=2.32.1
 ARG SYSTEM_STATS_VERSION=4.1
 
 # Custom PostgreSQL image with pgvector, TimescaleDB and system_stats extensions
@@ -33,7 +33,7 @@ RUN git clone --branch v${PGVECTOR_VERSION} --depth 1 https://github.com/pgvecto
 # Using the official PostgreSQL image as base for building TimescaleDB
 FROM postgres:${PG_VERSION} AS timescaledb-builder
 
-# Define extension version
+# Define extension version (must be >= 2.32.1 on PG >= 17.12: older releases break background jobs on newer PG minors)
 ARG TIMESCALEDB_VERSION
 
 # Install necessary dependencies for building TimescaleDB
